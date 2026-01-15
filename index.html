@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Pembelajaran Otomatis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+        
+        .panel-title {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .array-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .array-input input {
+            flex-grow: 1;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d1d7e0;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #3d8b40;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-icon {
+            padding: 8px 12px;
+            min-width: 40px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .badge-primary {
+            background-color: #e3f2fd;
+            color: var(--primary);
+        }
+        
+        .badge-success {
+            background-color: #e8f5e9;
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background-color: #fff3e0;
+            color: var(--warning);
+        }
+        
+        .meeting-card {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+        
+        .meeting-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .meeting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .meeting-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        .meeting-duration {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .question-card {
+            border-left: 4px solid var(--primary);
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .question-type {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .question-options {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .question-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .preview-container {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .preview-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .preview-content {
+            line-height: 1.7;
+        }
+        
+        .preview-section {
+            margin-bottom: 25px;
+        }
+        
+        .preview-section h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        
+        .preview-section ul, .preview-section ol {
+            padding-left: 20px;
+        }
+        
+        .preview-section li {
+            margin-bottom: 5px;
+        }
+        
+        .tab-container {
+            margin-bottom: 25px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .question-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .question-type-btn {
+            padding: 12px;
+            background-color: white;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .question-type-btn:hover {
+            border-color: var(--accent);
+            background-color: #f0f9ff;
+        }
+        
+        .question-type-btn.active {
+            border-color: var(--primary);
+            background-color: #eef2ff;
+            color: var(--primary);
+        }
+        
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .option-row input {
+            flex-grow: 1;
+        }
+        
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+        
+        .notification-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chalkboard-teacher"></i> Rencana Pembelajaran Otomatis</h1>
+            <p class="subtitle">By lcnpalembang-08994477998</p>
+        </header>
+        
+        <div class="app-container">
+            <!-- Panel Input Rencana -->
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-cogs"></i> Konfigurasi Rencana</h2>
+                
+                <div class="form-group">
+                    <label for="unit">Unit / Bab Pembelajaran</label>
+                    <input type="text" id="unit" placeholder="Contoh: Bab 3 - Sistem Pencernaan Manusia">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Mata Pelajaran</label>
+                    <input type="text" id="subject" placeholder="Contoh: IPA, Matematika, Bahasa Indonesia">
+                </div>
+                
+                <div class="form-group">
+                    <label for="grade">Kelas / Tingkat</label>
+                    <input type="text" id="grade" placeholder="Contoh: Kelas 5 SD / X SMA">
+                </div>
+                
+                <div class="form-group">
+                    <label>Materi Pembelajaran (Gunakan koma untuk memisahkan)</label>
+                    <textarea id="materials" placeholder="Contoh: Organ pencernaan manusia, Fungsi setiap organ, Proses pencernaan makanan"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tujuan Pembelajaran (Tekan Enter setelah setiap tujuan)</label>
+                    <textarea id="objectives" placeholder="Contoh: Siswa dapat menjelaskan organ pencernaan manusia&#10;Siswa dapat memahami proses pencernaan makanan"></textarea>
+                    <small class="text-muted">Gunakan baris baru untuk setiap tujuan pembelajaran</small>
+                </div>
+                
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="meetingCount">Jumlah Pertemuan</label>
+                        <input type="number" id="meetingCount" min="1" max="20" value="2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timePerMeeting">Menit per Pertemuan</label>
+                        <input type="number" id="timePerMeeting" min="30" max="180" value="80">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="learningModel">Model Pembelajaran</label>
+                    <select id="learningModel">
+                        <option value="pbl">Problem Based Learning (PBL)</option>
+                        <option value="pjbl">Project Based Learning (PjBL)</option>
+                        <option value="discovery">Discovery Learning</option>
+                        <option value="inquiry">Inquiry Learning</option>
+                        <option value="saintifik">Pembelajaran Saintifik</option>
+                        <option value="konvensional">Konvensional</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="generatePlan">
+                    <i class="fas fa-magic"></i> Generate Rencana Pembelajaran
+                </button>
+            </div>
+            
+            <!-- Panel Preview -->
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-file-alt"></i> Preview Rencana</h2>
+                <div id="previewArea" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Rencana pembelajaran akan muncul di sini</p>
+                </div>
+            </div>
+            
+            <!-- Panel Pertemuan -->
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-calendar-alt"></i> Detail Pertemuan</h2>
+                <div id="meetingsContainer">
+                    <p class="loading">Pertemuan akan di-generate otomatis</p>
+                </div>
+            </div>
+            
+            <!-- Panel Soal -->
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-question-circle"></i> Bank Soal</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="add">Tambah Soal</div>
+                        <div class="tab" data-tab="list">Daftar Soal</div>
+                    </div>
+                    
+                    <!-- Tab Tambah Soal -->
+                    <div class="tab-content active" id="tab-add">
+                        <div class="question-type-selector">
+                            <div class="question-type-btn" data-type="pilihan_ganda">
+                                <i class="fas fa-list-ul"></i> Pilihan Ganda
+                            </div>
+                            <div class="question-type-btn" data-type="esai">
+                                <i class="fas fa-align-left"></i> Esai
+                            </div>
+                            <div class="question-type-btn" data-type="uraian">
+                                <i class="fas fa-paragraph"></i> Uraian
+                            </div>
+                            <div class="question-type-btn" data-type="melengkapi">
+                                <i class="fas fa-pen-fancy"></i> Melengkapi
+                            </div>
+                            <div class="question-type-btn" data-type="menjodohkan">
+                                <i class="fas fa-exchange-alt"></i> Menjodohkan
+                            </div>
+                            <div class="question-type-btn" data-type="menyusun_kata">
+                                <i class="fas fa-sort-alpha-down"></i> Menyusun Kata
+                            </div>
+                            <div class="question-type-btn" data-type="tebak_gambar">
+                                <i class="fas fa-image"></i> Tebak Gambar
+                            </div>
+                            <div class="question-type-btn" data-type="kosakata">
+                                <i class="fas fa-book"></i> Kosakata
+                            </div>
+                        </div>
+                        
+                        <!-- Form untuk setiap tipe soal -->
+                        <div id="questionForms">
+                            <!-- Form Pilihan Ganda -->
+                            <div class="question-form" id="form-pilihan_ganda">
+                                <div class="form-group">
+                                    <label for="pg_question">Pertanyaan</label>
+                                    <textarea id="pg_question" placeholder="Masukkan pertanyaan..."></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pilihan Jawaban</label>
+                                    <div id="pg_options">
+                                        <div class="option-row">
+                                            <input type="text" class="pg_option" placeholder="Pilihan A" data-key="A">
+                                            <button class="btn btn-danger btn-small btn-icon remove-option"><i class="fas fa-times"></i></button>
+                                        </div>
+                                        <div class="option-row">
+                                            <input type="text" class="pg_option" placeholder="Pilihan B" data-key="B">
+                                            <button class="btn btn-danger btn-small btn-icon remove-option"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-secondary btn-small" id="addOption"><i class="fas fa-plus"></i> Tambah Pilihan</button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pg_answer">Jawaban Benar</label>
+                                    <select id="pg_answer">
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pg_score">Skor</label>
+                                    <input type="number" id="pg_score" min="1" max="100" value="10">
+                                </div>
+                                
+                                <button class="btn btn-success" id="savePG">
+                                    <i class="fas fa-save"></i> Simpan Soal
+                                </button>
+                            </div>
+                            
+                            <!-- Form lainnya akan ditampilkan berdasarkan tipe yang dipilih -->
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Daftar Soal -->
+                    <div class="tab-content" id="tab-list">
+                        <div id="questionsList">
+                            <p class="loading">Belum ada soal. Tambahkan soal terlebih dahulu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions-bar">
+            <button class="btn btn-secondary" id="resetAll">
+                <i class="fas fa-redo"></i> Reset Semua
+            </button>
+            <div>
+                <button class="btn btn-secondary" id="exportJson">
+                    <i class="fas fa-file-export"></i> Export JSON
+                </button>
+                <button class="btn btn-primary" id="exportPDF">
+                    <i class="fas fa-file-pdf"></i> Export PDF
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Sistem Rencana Pembelajaran Otomatis &copy; 2023 | Dibuat dengan <i class="fas fa-heart" style="color:#e74c3c;"></i> untuk pendidikan Indonesia</p>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Operasi berhasil!</span>
+    </div>
+    
+    <script>
+        // Data aplikasi
+        const appData = {
+            plan: {
+                unit: "",
+                subject: "",
+                grade: "",
+                materials: [],
+                objectives: [],
+                meetingCount: 2,
+                timePerMeeting: 80,
+                learningModel: "pbl",
+                meetings: [],
+                questions: []
+            },
+            currentQuestionType: "pilihan_ganda"
+        };
+        
+        // DOM Elements
+        const dom = {
+            unit: document.getElementById('unit'),
+            subject: document.getElementById('subject'),
+            grade: document.getElementById('grade'),
+            materials: document.getElementById('materials'),
+            objectives: document.getElementById('objectives'),
+            meetingCount: document.getElementById('meetingCount'),
+            timePerMeeting: document.getElementById('timePerMeeting'),
+            learningModel: document.getElementById('learningModel'),
+            generatePlan: document.getElementById('generatePlan'),
+            previewArea: document.getElementById('previewArea'),
+            meetingsContainer: document.getElementById('meetingsContainer'),
+            questionsList: document.getElementById('questionsList'),
+            questionForms: document.getElementById('questionForms'),
+            addOption: document.getElementById('addOption'),
+            savePG: document.getElementById('savePG'),
+            resetAll: document.getElementById('resetAll'),
+            exportJson: document.getElementById('exportJson'),
+            exportPDF: document.getElementById('exportPDF'),
+            notification: document.getElementById('notification'),
+            notificationText: document.getElementById('notification-text')
+        };
+        
+        // Inisialisasi aplikasi
+        function initApp() {
+            // Set default question form
+            showQuestionForm('pilihan_ganda');
+            
+            // Setup event listeners untuk tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Setup event listeners untuk tipe soal
+            document.querySelectorAll('.question-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    selectQuestionType(type);
+                });
+            });
+            
+            // Event listeners untuk tombol
+            dom.generatePlan.addEventListener('click', generateLessonPlan);
+            dom.addOption.addEventListener('click', addOption);
+            dom.savePG.addEventListener('click', savePGQuestion);
+            dom.resetAll.addEventListener('click', resetAll);
+            dom.exportJson.addEventListener('click', exportJson);
+            dom.exportPDF.addEventListener('click', exportPDF);
+            
+            // Event listener untuk menghapus opsi
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-option') || 
+                    e.target.parentElement.classList.contains('remove-option')) {
+                    const btn = e.target.classList.contains('remove-option') ? e.target : e.target.parentElement;
+                    const optionRow = btn.closest('.option-row');
+                    if (optionRow && document.querySelectorAll('.option-row').length > 2) {
+                        optionRow.remove();
+                        updateAnswerOptions();
+                    }
+                }
+                
+                // Hapus pertemuan
+                if (e.target.classList.contains('delete-meeting')) {
+                    const meetingId = parseInt(e.target.closest('.meeting-card').getAttribute('data-id'));
+                    deleteMeeting(meetingId);
+                }
+                
+                // Hapus soal
+                if (e.target.classList.contains('delete-question')) {
+                    const questionId = parseInt(e.target.closest('.question-card').getAttribute('data-id'));
+                    deleteQuestion(questionId);
+                }
+            });
+            
+            // Load contoh data
+            loadExampleData();
+        }
+        
+        // Load contoh data untuk demonstrasi
+        function loadExampleData() {
+            dom.unit.value = "Bab 3 - Sistem Pencernaan Manusia";
+            dom.subject.value = "Ilmu Pengetahuan Alam (IPA)";
+            dom.grade.value = "Kelas 5 SD";
+            dom.materials.value = "Organ pencernaan manusia, Fungsi setiap organ, Proses pencernaan makanan, Gangguan sistem pencernaan";
+            dom.objectives.value = "Siswa dapat menjelaskan organ pencernaan manusia\nSiswa dapat memahami proses pencernaan makanan\nSiswa dapat mengidentifikasi gangguan sistem pencernaan";
+            dom.meetingCount.value = 3;
+            dom.timePerMeeting.value = 80;
+            dom.learningModel.value = "saintifik";
+            
+            // Generate otomatis
+            setTimeout(() => generateLessonPlan(), 500);
+        }
+        
+        // Generate rencana pembelajaran
+        function generateLessonPlan() {
+            // Simpan data input
+            appData.plan.unit = dom.unit.value.trim();
+            appData.plan.subject = dom.subject.value.trim();
+            appData.plan.grade = dom.grade.value.trim();
+            appData.plan.materials = dom.materials.value.split(',').map(m => m.trim()).filter(m => m);
+            appData.plan.objectives = dom.objectives.value.split('\n').map(o => o.trim()).filter(o => o);
+            appData.plan.meetingCount = parseInt(dom.meetingCount.value);
+            appData.plan.timePerMeeting = parseInt(dom.timePerMeeting.value);
+            appData.plan.learningModel = dom.learningModel.value;
+            
+            // Validasi input
+            if (!appData.plan.unit || !appData.plan.subject || !appData.plan.grade) {
+                showNotification("Harap isi semua field wajib", "error");
+                return;
+            }
+            
+            if (appData.plan.materials.length === 0 || appData.plan.objectives.length === 0) {
+                showNotification("Harap isi materi dan tujuan pembelajaran", "error");
+                return;
+            }
+            
+            // Generate pertemuan
+            generateMeetings();
+            
+            // Update preview
+            updatePreview();
+            
+            // Update daftar pertemuan
+            updateMeetingsList();
+            
+            showNotification("Rencana pembelajaran berhasil di-generate", "success");
+        }
+        
+        // Generate pertemuan otomatis
+        function generateMeetings() {
+            appData.plan.meetings = [];
+            
+            // Bagi materi ke dalam pertemuan
+            const materialsPerMeeting = Math.ceil(appData.plan.materials.length / appData.plan.meetingCount);
+            
+            for (let i = 0; i < appData.plan.meetingCount; i++) {
+                const startIdx = i * materialsPerMeeting;
+                const endIdx = Math.min(startIdx + materialsPerMeeting, appData.plan.materials.length);
+                const meetingMaterials = appData.plan.materials.slice(startIdx, endIdx);
+                
+                // Tentukan tujuan khusus untuk pertemuan ini
+                const objectivesPerMeeting = Math.ceil(appData.plan.objectives.length / appData.plan.meetingCount);
+                const startObjIdx = i * objectivesPerMeeting;
+                const endObjIdx = Math.min(startObjIdx + objectivesPerMeeting, appData.plan.objectives.length);
+                const meetingObjectives = appData.plan.objectives.slice(startObjIdx, endObjIdx);
+                
+                // Generate kegiatan berdasarkan model pembelajaran
+                const activities = generateActivities(i + 1, meetingMaterials);
+                
+                // Buat objek pertemuan
+                const meeting = {
+                    id: i + 1,
+                    title: `Pertemuan ${i + 1}`,
+                    duration: appData.plan.timePerMeeting,
+                    materials: meetingMaterials,
+                    objectives: meetingObjectives,
+                    activities: activities,
+                    media: generateMedia(),
+                    assessment: `Penilaian observasi dan tes lisan`
+                };
+                
+                appData.plan.meetings.push(meeting);
+            }
+        }
+        
+        // Generate kegiatan pembelajaran
+        function generateActivities(meetingNum, materials) {
+            const model = appData.plan.learningModel;
+            const activities = [];
+            
+            // Pendahuluan
+            activities.push({
+                phase: "Pendahuluan",
+                time: 10,
+                activities: [
+                    `Guru memberikan salam dan memimpin doa`,
+                    `Mengecek kehadiran siswa`,
+                    `Menyampaikan tujuan pembelajaran pertemuan ${meetingNum}`,
+                    `Memberikan apersepsi melalui tanya jawab tentang ${materials[0]}`
+                ]
+            });
+            
+            // Kegiatan Inti berdasarkan model pembelajaran
+            const mainActivities = {
+                pbl: [
+                    `Guru memberikan masalah terkait ${materials[0]}`,
+                    `Siswa berdiskusi dalam kelompok untuk menganalisis masalah`,
+                    `Siswa mencari informasi dari berbagai sumber`,
+                    `Siswa menyusun solusi dan presentasi`
+                ],
+                pjbl: [
+                    `Guru menjelaskan proyek yang harus diselesaikan`,
+                    `Siswa berkolaborasi merencanakan proyek`,
+                    `Siswa mengumpulkan data dan membuat produk`,
+                    `Siswa mempresentasikan hasil proyek`
+                ],
+                discovery: [
+                    `Guru memberikan stimulus berupa fenomena terkait ${materials[0]}`,
+                    `Siswa mengidentifikasi masalah`,
+                    `Siswa merumuskan hipotesis`,
+                    `Siswa mengumpulkan data dan menganalisis`
+                ],
+                inquiry: [
+                    `Siswa mengamati fenomena terkait ${materials[0]}`,
+                    `Siswa merumuskan pertanyaan`,
+                    `Siswa merancang investigasi`,
+                    `Siswa mengumpulkan dan menganalisis data`
+                ],
+                saintifik: [
+                    `Mengamati: Siswa mengamati gambar/video tentang ${materials[0]}`,
+                    `Menanya: Siswa membuat pertanyaan terkait pengamatan`,
+                    `Mengumpulkan informasi: Siswa mencari jawaban dari sumber`,
+                    `Mengasosiasi: Siswa menganalisis informasi yang ditemukan`,
+                    `Mengkomunikasikan: Siswa presentasi hasil analisis`
+                ],
+                konvensional: [
+                    `Guru menjelaskan materi ${materials[0]}`,
+                    `Guru memberikan contoh terkait materi`,
+                    `Siswa mengerjakan latihan soal`,
+                    `Guru dan siswa membahas hasil latihan`
+                ]
+            };
+            
+            activities.push({
+                phase: "Kegiatan Inti",
+                time: 60,
+                activities: mainActivities[model] || mainActivities.saintifik
+            });
+            
+            // Penutup
+            activities.push({
+                phase: "Penutup",
+                time: 10,
+                activities: [
+                    `Guru dan siswa menyimpulkan pembelajaran`,
+                    `Guru memberikan umpan balik`,
+                    `Guru memberikan tugas untuk pertemuan berikutnya`,
+                    `Guru menutup pembelajaran dengan doa`
+                ]
+            });
+            
+            return activities;
+        }
+        
+        // Generate media pembelajaran
+        function generateMedia() {
+            return [
+                "PPT Pembelajaran",
+                "Gambar/Foto",
+                "Video Edukasi",
+                "Lembar Kerja Siswa",
+                "Model/Chart"
+            ];
+        }
+        
+        // Update preview rencana
+        function updatePreview() {
+            const plan = appData.plan;
+            
+            let html = `
+                <div class="preview-container">
+                    <h2 class="preview-title">RENCANA PEMBELAJARAN</h2>
+                    
+                    <div class="preview-section">
+                        <h3><i class="fas fa-book"></i> Identitas</h3>
+                        <p><strong>Unit/Bab:</strong> ${plan.unit}</p>
+                        <p><strong>Mata Pelajaran:</strong> ${plan.subject}</p>
+                        <p><strong>Kelas/Tingkat:</strong> ${plan.grade}</p>
+                        <p><strong>Model Pembelajaran:</strong> ${getLearningModelName(plan.learningModel)}</p>
+                        <p><strong>Alokasi Waktu:</strong> ${plan.meetingCount} pertemuan × ${plan.timePerMeeting} menit</p>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <h3><i class="fas fa-bullseye"></i> Tujuan Pembelajaran</h3>
+                        <ol>
+                            ${plan.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                        </ol>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <h3><i class="fas fa-clipboard-list"></i> Materi Pembelajaran</h3>
+                        <ul>
+                            ${plan.materials.map(mat => `<li>${mat}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <h3><i class="fas fa-chalkboard"></i> Media dan Sumber Belajar</h3>
+                        <ul>
+                            <li>PPT Pembelajaran</li>
+                            <li>Gambar/Foto terkait materi</li>
+                            <li>Video edukasi</li>
+                            <li>Buku teks siswa</li>
+                            <li>Lembar Kerja Siswa (LKS)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <h3><i class="fas fa-chart-line"></i> Penilaian</h3>
+                        <ul>
+                            <li><strong>Penilaian Sikap:</strong> Observasi selama pembelajaran</li>
+                            <li><strong>Penilaian Pengetahuan:</strong> Tes tertulis (pilihan ganda, esai)</li>
+                            <li><strong>Penilaian Keterampilan:</strong> Presentasi, proyek, atau produk</li>
+                        </ul>
+                        <p>Total soal yang tersedia: <span class="badge badge-primary">${plan.questions.length} soal</span></p>
+                    </div>
+                </div>
+            `;
+            
+            dom.previewArea.innerHTML = html;
+        }
+        
+        // Update daftar pertemuan
+        function updateMeetingsList() {
+            if (appData.plan.meetings.length === 0) {
+                dom.meetingsContainer.innerHTML = '<p class="loading">Belum ada pertemuan. Generate rencana terlebih dahulu.</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            appData.plan.meetings.forEach(meeting => {
+                html += `
+                    <div class="meeting-card" data-id="${meeting.id}">
+                        <div class="meeting-header">
+                            <div class="meeting-title">${meeting.title}</div>
+                            <div class="meeting-duration">${meeting.duration} menit</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Materi:</label>
+                            <div>
+                                ${meeting.materials.map(mat => `<span class="badge badge-primary">${mat}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tujuan Khusus:</label>
+                            <ul>
+                                ${meeting.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Kegiatan Pembelajaran:</label>
+                            ${meeting.activities.map(activity => `
+                                <div style="margin-bottom: 10px;">
+                                    <strong>${activity.phase} (${activity.time} menit):</strong>
+                                    <ul>
+                                        ${activity.activities.map(act => `<li>${act}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Media:</label>
+                            <div>
+                                ${meeting.media.map(media => `<span class="badge badge-success">${media}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Penilaian:</label>
+                            <p>${meeting.assessment}</p>
+                        </div>
+                        
+                        <div style="text-align: right;">
+                            <button class="btn btn-danger btn-small delete-meeting">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            dom.meetingsContainer.innerHTML = html;
+        }
+        
+        // Update daftar soal
+        function updateQuestionsList() {
+            if (appData.plan.questions.length === 0) {
+                dom.questionsList.innerHTML = '<p class="loading">Belum ada soal. Tambahkan soal terlebih dahulu.</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            appData.plan.questions.forEach((q, index) => {
+                html += `
+                    <div class="question-card" data-id="${index}">
+                        <div class="question-type">${getQuestionTypeName(q.type)} • Skor: ${q.score}</div>
+                        <div class="question-text">${q.question}</div>
+                        
+                        ${q.type === 'pilihan_ganda' ? `
+                            <div class="question-options">
+                                ${q.options.map((opt, i) => `
+                                    <div>${String.fromCharCode(65 + i)}. ${opt} ${q.answer === String.fromCharCode(65 + i) ? '<strong>(Jawaban)</strong>' : ''}</div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        ${q.type === 'menjodohkan' ? `
+                            <div class="question-options">
+                                <strong>Pasangan:</strong>
+                                ${q.pairs.map(pair => `
+                                    <div>${pair.left} ↔ ${pair.right}</div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        ${q.type === 'melengkapi' ? `
+                            <div class="question-options">
+                                <strong>Kalimat:</strong> ${q.sentence}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="question-actions">
+                            <button class="btn btn-secondary btn-small">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-small delete-question">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            dom.questionsList.innerHTML = html;
+        }
+        
+        // Fungsi untuk tipe soal
+        function selectQuestionType(type) {
+            appData.currentQuestionType = type;
+            
+            // Update UI button aktif
+            document.querySelectorAll('.question-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.question-type-btn[data-type="${type}"]`).classList.add('active');
+            
+            // Tampilkan form yang sesuai
+            showQuestionForm(type);
+        }
+        
+        // Tampilkan form berdasarkan tipe soal
+        function showQuestionForm(type) {
+            // Sembunyikan semua form
+            document.querySelectorAll('.question-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Cek apakah form sudah ada
+            let form = document.getElementById(`form-${type}`);
+            
+            if (!form) {
+                // Buat form baru berdasarkan tipe
+                form = createQuestionForm(type);
+                dom.questionForms.appendChild(form);
+            }
+            
+            // Tampilkan form
+            form.style.display = 'block';
+        }
+        
+        // Buat form berdasarkan tipe soal
+        function createQuestionForm(type) {
+            const form = document.createElement('div');
+            form.className = 'question-form';
+            form.id = `form-${type}`;
+            
+            switch(type) {
+                case 'pilihan_ganda':
+                    // Form sudah ada di HTML
+                    return document.getElementById('form-pilihan_ganda');
+                    
+                case 'esai':
+                    form.innerHTML = `
+                        <div class="form-group">
+                            <label>Pertanyaan</label>
+                            <textarea id="esai_question" placeholder="Masukkan pertanyaan esai..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pedoman Penskoran</label>
+                            <textarea id="esai_rubric" placeholder="Masukkan pedoman penskoran..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Skor Maksimal</label>
+                            <input type="number" id="esai_score" min="1" max="100" value="20">
+                        </div>
+                        
+                        <button class="btn btn-success" id="saveEsai">
+                            <i class="fas fa-save"></i> Simpan Soal
+                        </button>
+                    `;
+                    
+                    // Tambah event listener
+                    setTimeout(() => {
+                        document.getElementById('saveEsai').addEventListener('click', saveEsaiQuestion);
+                    }, 100);
+                    break;
+                    
+                case 'menjodohkan':
+                    form.innerHTML = `
+                        <div class="form-group">
+                            <label>Instruksi</label>
+                            <input type="text" id="match_instruction" value="Pasangkan pernyataan di kolom kiri dengan jawaban di kolom kanan!">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pasangan Pertanyaan-Jawaban</label>
+                            <div id="match_pairs">
+                                <div class="option-row">
+                                    <input type="text" class="match_left" placeholder="Pernyataan 1">
+                                    <span>↔</span>
+                                    <input type="text" class="match_right" placeholder="Jawaban 1">
+                                    <button class="btn btn-danger btn-small btn-icon remove-match-pair"><i class="fas fa-times"></i></button>
+                                </div>
+                                <div class="option-row">
+                                    <input type="text" class="match_left" placeholder="Pernyataan 2">
+                                    <span>↔</span>
+                                    <input type="text" class="match_right" placeholder="Jawaban 2">
+                                    <button class="btn btn-danger btn-small btn-icon remove-match-pair"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-small" id="addMatchPair">
+                                <i class="fas fa-plus"></i> Tambah Pasangan
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Skor per Pasangan</label>
+                            <input type="number" id="match_score" min="1" max="10" value="5">
+                        </div>
+                        
+                        <button class="btn btn-success" id="saveMatch">
+                            <i class="fas fa-save"></i> Simpan Soal
+                        </button>
+                    `;
+                    
+                    // Tambah event listener
+                    setTimeout(() => {
+                        document.getElementById('saveMatch').addEventListener('click', saveMatchQuestion);
+                        document.getElementById('addMatchPair').addEventListener('click', addMatchPair);
+                    }, 100);
+                    break;
+                    
+                default:
+                    form.innerHTML = `
+                        <div class="form-group">
+                            <label>Pertanyaan</label>
+                            <textarea id="${type}_question" placeholder="Masukkan pertanyaan..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Jawaban</label>
+                            <textarea id="${type}_answer" placeholder="Masukkan jawaban..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Skor</label>
+                            <input type="number" id="${type}_score" min="1" max="100" value="10">
+                        </div>
+                        
+                        <button class="btn btn-success" id="save${type.charAt(0).toUpperCase() + type.slice(1)}">
+                            <i class="fas fa-save"></i> Simpan Soal
+                        </button>
+                    `;
+                    
+                    // Tambah event listener generik
+                    setTimeout(() => {
+                        document.getElementById(`save${type.charAt(0).toUpperCase() + type.slice(1)}`).addEventListener('click', function() {
+                            saveGenericQuestion(type);
+                        });
+                    }, 100);
+            }
+            
+            return form;
+        }
+        
+        // Tambah opsi untuk pilihan ganda
+        function addOption() {
+            const optionsContainer = document.getElementById('pg_options');
+            const optionCount = optionsContainer.querySelectorAll('.option-row').length;
+            const nextChar = String.fromCharCode(65 + optionCount);
+            
+            const optionRow = document.createElement('div');
+            optionRow.className = 'option-row';
+            optionRow.innerHTML = `
+                <input type="text" class="pg_option" placeholder="Pilihan ${nextChar}" data-key="${nextChar}">
+                <button class="btn btn-danger btn-small btn-icon remove-option"><i class="fas fa-times"></i></button>
+            `;
+            
+            optionsContainer.appendChild(optionRow);
+            
+            // Update dropdown jawaban
+            updateAnswerOptions();
+        }
+        
+        // Update opsi jawaban di dropdown
+        function updateAnswerOptions() {
+            const select = document.getElementById('pg_answer');
+            const options = document.querySelectorAll('.pg_option');
+            
+            // Clear existing options
+            select.innerHTML = '';
+            
+            // Add new options
+            options.forEach((opt, index) => {
+                const key = opt.getAttribute('data-key');
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = key;
+                select.appendChild(option);
+            });
+        }
+        
+        // Tambah pasangan untuk soal menjodohkan
+        function addMatchPair() {
+            const pairsContainer = document.getElementById('match_pairs');
+            const pairCount = pairsContainer.querySelectorAll('.option-row').length + 1;
+            
+            const pairRow = document.createElement('div');
+            pairRow.className = 'option-row';
+            pairRow.innerHTML = `
+                <input type="text" class="match_left" placeholder="Pernyataan ${pairCount}">
+                <span>↔</span>
+                <input type="text" class="match_right" placeholder="Jawaban ${pairCount}">
+                <button class="btn btn-danger btn-small btn-icon remove-match-pair"><i class="fas fa-times"></i></button>
+            `;
+            
+            pairsContainer.appendChild(pairRow);
+        }
+        
+        // Simpan soal pilihan ganda
+        function savePGQuestion() {
+            const question = document.getElementById('pg_question').value.trim();
+            const options = Array.from(document.querySelectorAll('.pg_option')).map(opt => opt.value.trim()).filter(opt => opt);
+            const answer = document.getElementById('pg_answer').value;
+            const score = parseInt(document.getElementById('pg_score').value);
+            
+            if (!question || options.length < 2) {
+                showNotification("Harap isi pertanyaan dan minimal 2 pilihan jawaban", "error");
+                return;
+            }
+            
+            const questionObj = {
+                type: 'pilihan_ganda',
+                question: question,
+                options: options,
+                answer: answer,
+                score: score
+            };
+            
+            appData.plan.questions.push(questionObj);
+            updateQuestionsList();
+            showNotification("Soal pilihan ganda berhasil disimpan", "success");
+            
+            // Reset form
+            document.getElementById('pg_question').value = '';
+            document.querySelectorAll('.pg_option').forEach(opt => opt.value = '');
+            document.getElementById('pg_score').value = 10;
+            
+            // Kembali ke tab daftar soal
+            switchTab('list');
+        }
+        
+        // Simpan soal esai
+        function saveEsaiQuestion() {
+            const question = document.getElementById('esai_question').value.trim();
+            const rubric = document.getElementById('esai_rubric').value.trim();
+            const score = parseInt(document.getElementById('esai_score').value);
+            
+            if (!question || !rubric) {
+                showNotification("Harap isi pertanyaan dan rubrik penilaian", "error");
+                return;
+            }
+            
+            const questionObj = {
+                type: 'esai',
+                question: question,
+                rubric: rubric,
+                score: score
+            };
+            
+            appData.plan.questions.push(questionObj);
+            updateQuestionsList();
+            showNotification("Soal esai berhasil disimpan", "success");
+            
+            // Reset form
+            document.getElementById('esai_question').value = '';
+            document.getElementById('esai_rubric').value = '';
+            document.getElementById('esai_score').value = 20;
+            
+            // Kembali ke tab daftar soal
+            switchTab('list');
+        }
+        
+        // Simpan soal menjodohkan
+        function saveMatchQuestion() {
+            const instruction = document.getElementById('match_instruction').value.trim();
+            const leftInputs = document.querySelectorAll('.match_left');
+            const rightInputs = document.querySelectorAll('.match_right');
+            const score = parseInt(document.getElementById('match_score').value);
+            
+            const pairs = [];
+            for (let i = 0; i < leftInputs.length; i++) {
+                const left = leftInputs[i].value.trim();
+                const right = rightInputs[i].value.trim();
+                
+                if (left && right) {
+                    pairs.push({ left, right });
+                }
+            }
+            
+            if (pairs.length < 2) {
+                showNotification("Harap isi minimal 2 pasangan pertanyaan-jawaban", "error");
+                return;
+            }
+            
+            const questionObj = {
+                type: 'menjodohkan',
+                question: instruction,
+                pairs: pairs,
+                score: score
+            };
+            
+            appData.plan.questions.push(questionObj);
+            updateQuestionsList();
+            showNotification("Soal menjodohkan berhasil disimpan", "success");
+            
+            // Kembali ke tab daftar soal
+            switchTab('list');
+        }
+        
+        // Simpan soal generic (untuk tipe lainnya)
+        function saveGenericQuestion(type) {
+            const question = document.getElementById(`${type}_question`).value.trim();
+            const answer = document.getElementById(`${type}_answer`).value.trim();
+            const score = parseInt(document.getElementById(`${type}_score`).value);
+            
+            if (!question || !answer) {
+                showNotification("Harap isi pertanyaan dan jawaban", "error");
+                return;
+            }
+            
+            const questionObj = {
+                type: type,
+                question: question,
+                answer: answer,
+                score: score
+            };
+            
+            // Tambah field khusus berdasarkan tipe
+            if (type === 'melengkapi') {
+                questionObj.sentence = question;
+                questionObj.blanks = answer.split(',');
+            } else if (type === 'menyusun_kata') {
+                questionObj.scrambledWords = answer.split(' ');
+            }
+            
+            appData.plan.questions.push(questionObj);
+            updateQuestionsList();
+            showNotification(`Soal ${getQuestionTypeName(type)} berhasil disimpan`, "success");
+            
+            // Kembali ke tab daftar soal
+            switchTab('list');
+        }
+        
+        // Hapus pertemuan
+        function deleteMeeting(id) {
+            appData.plan.meetings = appData.plan.meetings.filter(meeting => meeting.id !== id);
+            updateMeetingsList();
+            showNotification("Pertemuan berhasil dihapus", "success");
+        }
+        
+        // Hapus soal
+        function deleteQuestion(id) {
+            appData.plan.questions.splice(id, 1);
+            updateQuestionsList();
+            showNotification("Soal berhasil dihapus", "success");
+        }
+        
+        // Ganti tab
+        function switchTab(tabId) {
+            // Update tab aktif
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Update konten tab
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            // Jika pindah ke tab list, update daftar soal
+            if (tabId === 'list') {
+                updateQuestionsList();
+            }
+        }
+        
+        // Reset semua data
+        function resetAll() {
+            if (confirm("Apakah Anda yakin ingin menghapus semua data? Tindakan ini tidak dapat dibatalkan.")) {
+                appData.plan = {
+                    unit: "",
+                    subject: "",
+                    grade: "",
+                    materials: [],
+                    objectives: [],
+                    meetingCount: 2,
+                    timePerMeeting: 80,
+                    learningModel: "pbl",
+                    meetings: [],
+                    questions: []
+                };
+                
+                // Reset form
+                dom.unit.value = "";
+                dom.subject.value = "";
+                dom.grade.value = "";
+                dom.materials.value = "";
+                dom.objectives.value = "";
+                dom.meetingCount.value = 2;
+                dom.timePerMeeting.value = 80;
+                dom.learningModel.value = "pbl";
+                
+                // Reset preview
+                dom.previewArea.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i><p>Rencana pembelajaran akan muncul di sini</p></div>';
+                
+                // Reset pertemuan
+                dom.meetingsContainer.innerHTML = '<p class="loading">Pertemuan akan di-generate otomatis</p>';
+                
+                // Reset soal
+                dom.questionsList.innerHTML = '<p class="loading">Belum ada soal. Tambahkan soal terlebih dahulu.</p>';
+                
+                showNotification("Semua data telah direset", "success");
+            }
+        }
+        
+        // Export ke JSON
+        function exportJson() {
+            const dataStr = JSON.stringify(appData.plan, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `rencana-pembelajaran-${appData.plan.unit.replace(/\s+/g, '-').toLowerCase()}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification("Rencana berhasil diexport ke JSON", "success");
+        }
+        
+        // Export ke PDF (simulasi)
+        function exportPDF() {
+            showNotification("Fitur export PDF akan segera hadir", "success");
+            // Dalam implementasi nyata, bisa menggunakan library seperti jsPDF
+        }
+        
+        // Tampilkan notifikasi
+        function showNotification(message, type = "success") {
+            dom.notificationText.textContent = message;
+            dom.notification.className = `notification notification-${type}`;
+            dom.notification.classList.add('show');
+            
+            // Update icon
+            const icon = dom.notification.querySelector('i');
+            icon.className = type === "success" ? "fas fa-check-circle" : "fas fa-exclamation-circle";
+            
+            // Sembunyikan setelah 3 detik
+            setTimeout(() => {
+                dom.notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Helper functions
+        function getLearningModelName(key) {
+            const models = {
+                pbl: "Problem Based Learning (PBL)",
+                pjbl: "Project Based Learning (PjBL)",
+                discovery: "Discovery Learning",
+                inquiry: "Inquiry Learning",
+                saintifik: "Pembelajaran Saintifik",
+                konvensional: "Konvensional"
+            };
+            return models[key] || key;
+        }
+        
+        function getQuestionTypeName(type) {
+            const names = {
+                pilihan_ganda: "Pilihan Ganda",
+                esai: "Esai",
+                uraian: "Uraian",
+                melengkapi: "Melengkapi Kalimat",
+                menjodohkan: "Menjodohkan",
+                menyusun_kata: "Menyusun Kata",
+                tebak_gambar: "Tebak Gambar",
+                kosakata: "Kosakata"
+            };
+            return names[type] || type;
+        }
+        
+        // Inisialisasi aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
